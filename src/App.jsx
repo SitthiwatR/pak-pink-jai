@@ -109,37 +109,31 @@ function App() {
   }
 
   return (
-    <div className="app-container flex flex-col h-[100dvh]">
-
-      {/* Global Top Header */}
-      <div
-        className="flex items-center justify-between px-6 pt-6 pb-4 shrink-0 z-40 transition-colors"
-        style={{ backgroundColor: currentView === 'chatbot' ? '#F4F9F7' : '#F8F5EE' }}
-      >
-        <div className="flex items-center gap-4">
-          <div className="flex items-center justify-center w-8 h-8 flex-shrink-0">
-            <img src="/logo.png" alt="Pak Pink Jai Logo" className="w-full h-full object-contain" />
+    <div className="app-container">
+      <div className={`app-topper ${currentView === 'chatbot' ? 'chat-mode' : ''}`}>
+        <div className="app-topper-brand">
+          <div className="app-topper-logo">
+            <img src="/logo.png" alt="Pak Pink Jai Logo" />
           </div>
-          <span className="font-bold text-[#40916C] text-[1.1rem] tracking-tight">Pak Pink Jai</span>
+          <span>Pak Pink Jai</span>
         </div>
+        <div className="app-topper-status" aria-hidden="true"></div>
       </div>
 
-      <div className="flex-1 overflow-y-auto hide-scrollbar relative min-h-0">
+      <div className="app-screen hide-scrollbar">
         {renderView()}
       </div>
 
       {!isCheckingIn && <BottomNav currentView={currentView} setCurrentView={attemptNavigation} />}
 
-      {/* Full screen Checkin overlay */}
       {isCheckingIn && (
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 1000, background: 'white' }}>
+        <div className="app-overlay">
           <MoodCheckin onComplete={handleMoodCheckinComplete} onCancel={() => setIsCheckingIn(false)} />
         </div>
       )}
 
-      {/* Chatbot Exit Prompt */}
       {showChatbotExitPrompt && (
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.4)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <div className="app-modal-backdrop">
           <div className="bg-white p-6 rounded-3xl w-full max-w-sm animate-fade-in shadow-xl text-center">
             <h3 className="text-xl font-semibold mb-2 text-gray-800">Wait a moment...</h3>
             <p className="text-sm text-muted mb-6">From our chat, I noticed you might be feeling:</p>

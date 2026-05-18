@@ -115,7 +115,7 @@ const Dashboard = ({ userProfile, todayMood, openCheckin, openChatbot }) => {
   };
 
   return (
-    <div className="page-wrapper home-page bg-[#F8F5EE] min-h-screen px-6 py-8 relative">
+    <div className="page-wrapper home-page bg-[#F8F5EE] px-6 py-8 relative">
       <section className="home-hero delay-2 animate-fade-in" aria-labelledby="home-hero-title">
         <div className="breathing-field" aria-hidden="true">
           <span className="breathing-ring ring-one"></span>
@@ -147,6 +147,12 @@ const Dashboard = ({ userProfile, todayMood, openCheckin, openChatbot }) => {
           </button>
         </div>
 
+        {!todayMood && (
+          <p className="home-hero-hint">
+            Your calm suggestions appear after one check-in.
+          </p>
+        )}
+
         {todayMood && (
           <div className="hero-mood-note">
             <Activity size={16} />
@@ -173,8 +179,8 @@ const Dashboard = ({ userProfile, todayMood, openCheckin, openChatbot }) => {
         </div>
       )}
 
-      <div className="home-content delay-4 animate-fade-in">
-        {todayMood ? (
+      {todayMood && (
+        <div className="home-content delay-4 animate-fade-in">
           <>
             <section className="home-section">
               <h3>Reflection Signals</h3>
@@ -237,13 +243,8 @@ const Dashboard = ({ userProfile, todayMood, openCheckin, openChatbot }) => {
               <NearbyPlaces />
             </section>
           </>
-        ) : (
-          <section className="home-section preview-section">
-            <h3>Start with a small check-in</h3>
-            <p>After one pause, Pak Pink Jai can suggest a reflection, a calming action, or a nearby place to reset.</p>
-          </section>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
