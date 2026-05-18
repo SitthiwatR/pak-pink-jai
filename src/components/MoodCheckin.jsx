@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Frown, Meh, Smile, Star, ArrowLeft, X, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { Frown, Meh, Smile, ArrowLeft, X } from 'lucide-react';
 import './MoodCheckin.css';
 
 const MOOD_LIST = [

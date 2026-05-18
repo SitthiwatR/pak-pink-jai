@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Send, Bot } from 'lucide-react';
 import './Chatbot.css';
 
@@ -27,7 +27,7 @@ const Chatbot = ({ userProfile, onChatUpdate }) => {
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -49,10 +49,10 @@ const Chatbot = ({ userProfile, onChatUpdate }) => {
 
     setTimeout(() => {
       const botResponse = generateCBTResponse(userText);
-      setMessages(prev => [...prev, { 
-        id: Date.now(), 
-        text: botResponse, 
-        sender: 'bot' 
+      setMessages(prev => [...prev, {
+        id: Date.now(),
+        text: botResponse,
+        sender: 'bot'
       }]);
       setIsTyping(false);
     }, 1500);
@@ -89,11 +89,11 @@ const Chatbot = ({ userProfile, onChatUpdate }) => {
       </div>
 
       <form className="chat-input-area bg-white p-4 rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.02)] border-t border-gray-50 flex gap-3" onSubmit={handleSend}>
-        <input 
-          type="text" 
+        <input
+          type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your thoughts here..." 
+          placeholder="Type your thoughts here..."
           className="chat-input flex-1 bg-gray-50 border-none px-4 rounded-2xl outline-none focus:ring-2 focus:ring-primary/20 transition-all"
         />
         <button type="submit" className="btn-send w-12 h-12 rounded-full flex items-center justify-center bg-primary text-white shadow-md transition-transform hover:scale-105" disabled={!input.trim()}>

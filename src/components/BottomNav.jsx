@@ -1,4 +1,3 @@
-import React from 'react';
 import { Home, BarChart2, MessageCircle, Sparkles } from 'lucide-react';
 
 const BottomNav = ({ currentView, setCurrentView }) => {

@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { Bell } from 'lucide-react';
+import { useState } from 'react';
 import BottomNav from './components/BottomNav';
 import Dashboard from './components/Dashboard';
 import MoodCheckin from './components/MoodCheckin';
-import Recommendations from './components/Recommendations';
 import Analytics from './components/Analytics';
 import Chatbot from './components/Chatbot';
 import Horoscope from './components/Horoscope';
@@ -12,7 +10,7 @@ import Onboarding from './components/Onboarding';
 function App() {
   const [userProfile, setUserProfile] = useState({ name: 'Mint' }); // Skip onboarding
   const [currentView, setCurrentView] = useState('home'); // home, analytics, chatbot, horoscope
-  
+
   // Mood checkin state
   const [isCheckingIn, setIsCheckingIn] = useState(false);
   const [todayMood, setTodayMood] = useState(null);
@@ -26,11 +24,11 @@ function App() {
   const guessMoodFromChat = (msgs) => {
     if (!msgs || msgs.length <= 1) return 'happy';
     const allUserText = msgs.filter(m => m.sender === 'user').map(m => m.text.toLowerCase()).join(' ');
-    
+
     if (allUserText.match(/sad|cry|bad|เศร้า|แย่|ร้องไห้|ท้อ/)) return 'sad';
     if (allUserText.match(/angry|mad|frustrated|โกรธ|หงุดหงิด|โมโห/)) return 'angry';
     if (allUserText.match(/tired|exhausted|sleep|เหนื่อย|เพลีย|ล้า/)) return 'tired';
-    
+
     return 'happy'; // default
   };
 
@@ -50,7 +48,7 @@ function App() {
     setTodayMood(moodId);
     setMoodLogs([...moodLogs, { date: new Date().toISOString(), mood: moodId }]);
     setIsCheckingIn(false);
-    
+
     if (pendingNav) {
       setCurrentView(pendingNav);
       setPendingNav(null);
@@ -78,10 +76,19 @@ function App() {
     }
   };
 
+  const renderHome = () => (
+    <Dashboard
+      userProfile={userProfile}
+      todayMood={todayMood}
+      openCheckin={() => setIsCheckingIn(true)}
+      openChatbot={() => setCurrentView('chatbot')}
+    />
+  );
+
   const renderView = () => {
     switch (currentView) {
       case 'home':
-        return <Dashboard userProfile={userProfile} todayMood={todayMood} openCheckin={() => setIsCheckingIn(true)} />;
+        return renderHome();
       case 'analytics':
         return <Analytics moodLogs={moodLogs} />;
       case 'chatbot':
@@ -89,7 +96,7 @@ function App() {
       case 'horoscope':
         return <Horoscope todayMood={todayMood} openCheckin={() => setIsCheckingIn(true)} />;
       default:
-        return <Dashboard userProfile={userProfile} todayMood={todayMood} openCheckin={() => setIsCheckingIn(true)} />;
+        return renderHome();
     }
   };
 
@@ -103,9 +110,9 @@ function App() {
 
   return (
     <div className="app-container flex flex-col h-[100dvh]">
-      
+
       {/* Global Top Header */}
-      <div 
+      <div
         className="flex items-center justify-between px-6 pt-6 pb-4 shrink-0 z-40 transition-colors"
         style={{ backgroundColor: currentView === 'chatbot' ? '#F4F9F7' : '#F8F5EE' }}
       >
@@ -115,12 +122,6 @@ function App() {
           </div>
           <span className="font-bold text-[#40916C] text-[1.1rem] tracking-tight">Pak Pink Jai</span>
         </div>
-        {currentView === 'home' && (
-          <button className="relative bg-white p-2 rounded-full shadow-sm cursor-pointer hover:bg-gray-50 transition-colors">
-            <Bell size={18} className="text-gray-600" />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-red-400 rounded-full border-2 border-white"></span>
-          </button>
-        )}
       </div>
 
       <div className="flex-1 overflow-y-auto hide-scrollbar relative min-h-0">
@@ -142,7 +143,7 @@ function App() {
           <div className="bg-white p-6 rounded-3xl w-full max-w-sm animate-fade-in shadow-xl text-center">
             <h3 className="text-xl font-semibold mb-2 text-gray-800">Wait a moment...</h3>
             <p className="text-sm text-muted mb-6">From our chat, I noticed you might be feeling:</p>
-            
+
             <div className="bg-gray-50 border border-gray-100 rounded-2xl p-5 mb-6 inline-flex flex-col items-center min-w-[150px]">
               <span className="text-5xl mb-3">{guessedMoodLabels[guessedMood].emoji}</span>
               <span className="font-semibold text-gray-800">{guessedMoodLabels[guessedMood].label}</span>
@@ -154,8 +155,8 @@ function App() {
               <button onClick={() => handleChatbotExitConfirm(guessedMood)} className="flex-1 btn-primary py-3">
                 Yes, it is
               </button>
-              <button 
-                onClick={() => { setShowChatbotExitPrompt(false); setIsCheckingIn(true); }} 
+              <button
+                onClick={() => { setShowChatbotExitPrompt(false); setIsCheckingIn(true); }}
                 className="flex-1 bg-white border border-gray-200 text-gray-700 py-3 rounded-full font-semibold hover:bg-gray-50 transition-colors"
               >
                 No, change it

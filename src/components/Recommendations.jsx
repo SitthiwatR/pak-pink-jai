@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Wind, Music, PenTool, MapPin, Navigation, Map as MapIcon, Coffee, TreePine } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Wind, Music, PenTool, Navigation, Map as MapIcon, Coffee, TreePine } from 'lucide-react';
 import './Recommendations.css';
 
 const MOOD_MESSAGES = {
@@ -55,14 +55,16 @@ const Recommendations = ({ mood }) => {
             lon: position.coords.longitude
           });
         },
-        (error) => {
+        () => {
           setLocError('Unable to get location. Using default location (Buriram).');
           setLocation({ lat: 14.9950, lon: 103.1100 });
         }
       );
     } else {
-      setLocError('Your browser does not support geolocation.');
-      setLocation({ lat: 14.9950, lon: 103.1100 });
+      setTimeout(() => {
+        setLocError('Your browser does not support geolocation.');
+        setLocation({ lat: 14.9950, lon: 103.1100 });
+      }, 0);
     }
   }, []);
 

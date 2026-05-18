@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { HelpCircle, ChevronDown, Smile, Meh, Frown, HeartPulse, ArrowLeft, Activity, Target, MoreHorizontal } from 'lucide-react';
 
-const MOCK_MONTH_DATA = Array.from({ length: 30 }, (_, i) => {
+const MOCK_MONTH_DATA = Array.from({ length: 30 }, () => {
   const rand = Math.random();
   if (rand > 0.7) return 'happy';
   if (rand > 0.4) return 'normal';

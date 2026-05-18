@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Sparkles, Star, Moon, Sun, ShieldQuestion, Heart, Zap, CloudRain, Palette, HeartPulse } from 'lucide-react';
+import { useState } from 'react';
+import { Sparkles, Star, Moon, Sun, ShieldQuestion, Heart, Zap, HeartPulse } from 'lucide-react';
 import './Horoscope.css';
 
 const TAROT_CARDS = [
@@ -90,7 +90,6 @@ const TAROT_CARDS = [
 ];
 
 const Horoscope = ({ todayMood, openCheckin }) => {
-  const [activeTab, setActiveTab] = useState('tarot'); // 'tarot' or 'colors'
   const [pickedCard, setPickedCard] = useState(null);
   const [isFlipping, setIsFlipping] = useState(false);
 
@@ -103,8 +102,6 @@ const Horoscope = ({ todayMood, openCheckin }) => {
       setIsFlipping(false);
     }, 800);
   };
-
-  const ResultIcon = pickedCard?.icon || Star;
 
   return (
     <div className="page-wrapper animate-fade-in horoscope-page bg-[#F8F5EE] min-h-screen p-6">
