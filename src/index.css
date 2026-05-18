@@ -566,3 +566,46 @@ body::-webkit-scrollbar {
     inset 0 -2px 4px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(116, 198, 157, 0.3);
 }
+
+/* Insight Page Redesign Styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(64, 145, 108, 0.08);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #40916C 0%, #74C69D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #FFDDBB, #D8F3DC, #FFC4B2);
+  z-index: -1;
+  opacity: 0.6;
+  filter: blur(8px);
+}
+
+@keyframes drawDash {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: var(--dash-offset, 0); }
+}
+
+.animate-dasharray {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawDash 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+}
+
