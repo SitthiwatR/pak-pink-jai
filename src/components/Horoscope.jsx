@@ -104,7 +104,7 @@ const Horoscope = ({ todayMood, openCheckin }) => {
   };
 
   return (
-    <div className="page-wrapper animate-fade-in horoscope-page bg-[#F8F5EE] min-h-screen p-6">
+    <div className="page-wrapper animate-fade-in horoscope-page bg-[#F8F5EE] min-h-screen">
       <div className="text-center mb-6">
         <Sparkles size={40} className="text-primary mx-auto mb-2 delay-1" />
         <h2 className="delay-2 text-2xl font-semibold text-gray-800">Daily Tarot</h2>

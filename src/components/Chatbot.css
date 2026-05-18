@@ -1,8 +1,8 @@
 .chatbot-page {
-  padding: 0;
+  padding: 85px 0 0;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 80px); /* minus bottom nav */
+  height: 100%;
 }
 
 .chatbot-header {

@@ -117,7 +117,10 @@ function App() {
           </div>
           <span>Pak Pink Jai</span>
         </div>
-        <div className="app-topper-status" aria-hidden="true"></div>
+        <button className="app-topper-profile" aria-label="User Profile">
+          <span style={{ fontSize: '1.2rem', lineHeight: 1 }}>👩🏻</span>
+          <span className="app-topper-status-dot"></span>
+        </button>
       </div>
 
       <div className="app-screen hide-scrollbar">
@@ -157,7 +160,10 @@ function App() {
               </button>
             </div>
 
-            <button className="text-sm font-medium text-muted w-full text-center hover:text-gray-800 mt-2" onClick={() => handleChatbotExitConfirm(null)}>
+            <button 
+              className="w-full bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-gray-700 py-3 rounded-full text-sm font-semibold transition-colors mt-1" 
+              onClick={() => handleChatbotExitConfirm(null)}
+            >
               Skip for now
             </button>
           </div>

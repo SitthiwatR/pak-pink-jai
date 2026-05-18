@@ -190,7 +190,7 @@ const Dashboard = ({ userProfile, todayMood, openCheckin, openChatbot }) => {
                     <HeartPulse size={16} /> Freud Score
                   </span>
                   <strong>80</strong>
-                  <small>Demo indicator</small>
+                  <small>Overall wellness</small>
                 </div>
 
                 <div className="signal-card journal">

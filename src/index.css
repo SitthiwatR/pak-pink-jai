@@ -72,6 +72,9 @@ body {
     linear-gradient(180deg, rgba(248, 245, 238, 0.98) 0%, rgba(248, 245, 238, 0.88) 100%);
   border-bottom: 1px solid rgba(64, 145, 108, 0.08);
   backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .app-topper.chat-mode {
@@ -115,24 +118,48 @@ body {
   letter-spacing: 0;
 }
 
-.app-topper-status {
+.app-topper-profile {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(64, 145, 108, 0.15);
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.08);
+  font-weight: 600;
+  color: #2D6A4F;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+}
+
+.app-topper-profile:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(45, 106, 79, 0.12);
+}
+
+.app-topper-status-dot {
   position: absolute;
-  right: 28px;
-  bottom: 11px;
-  width: 8px;
-  height: 8px;
+  right: 0px;
+  bottom: 0px;
+  width: 12px;
+  height: 12px;
   border-radius: 999px;
   background: #74C69D;
-  box-shadow: 0 0 0 5px rgba(116, 198, 157, 0.12);
+  border: 2px solid #FFFFFF;
 }
 
 .app-screen {
   position: absolute;
-  top: 70px;
+  top: 0;
   right: 0;
   bottom: 99px;
   left: 0;
-  overflow: hidden !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -269,7 +296,7 @@ body::-webkit-scrollbar {
 }
 
 .page-wrapper {
-  padding: 24px;
+  padding: 85px 24px 24px;
   padding-bottom: 100px; /* space for nav */
   flex: 1;
   display: flex;
@@ -501,3 +528,41 @@ body::-webkit-scrollbar {
 .flex-1 { flex: 1 1 0%; }
 .min-h-screen { min-height: 100vh; }
 .block { display: block; }
+
+/* 3D Colorful Nav Overrides */
+.nav-item {
+  color: #A0AEC0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-item:hover:not(.active) {
+  color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.nav-icon-wrapper {
+  padding: 10px;
+  border-radius: 16px;
+  background: #F7FAFC;
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+.nav-item.active .nav-icon-wrapper {
+  background: linear-gradient(135deg, #74C69D 0%, #40916C 100%);
+  color: #FFFFFF;
+  transform: translateY(-10px) scale(1.15);
+  box-shadow: 
+    0 12px 24px rgba(64, 145, 108, 0.4),
+    inset 0 2px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(116, 198, 157, 0.3);
+}
